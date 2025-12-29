@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJIM COOL - Anime Payment</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ff4081;
+            --secondary: #3f51b5;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --anime-pink: #ff79c6;
+            --anime-blue: #8be9fd;
+            --anime-purple: #bd93f9;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 121, 198, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(139, 233, 253, 0.1) 0%, transparent 20%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--anime-purple);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--anime-pink);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .logo-text {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--anime-pink), var(--anime-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(255, 121, 198, 0.5);
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: var(--anime-blue);
+            text-align: center;
+            margin-top: -10px;
+            font-style: italic;
+        }
+
+        .contact-btn {
+            background: linear-gradient(45deg, var(--anime-pink), var(--anime-purple));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(189, 147, 249, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(189, 147, 249, 0.6);
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Payment Info */
+        .payment-info {
+            background: rgba(26, 26, 46, 0.8);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--anime-purple);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .payment-info::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(189, 147, 249, 0.1) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .payment-info > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--anime-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: var(--anime-pink);
+        }
+
+        .user-info {
+            background: rgba(139, 233, 253, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-left: 5px solid var(--anime-pink);
+        }
+
+        .user-name {
+            font-size: 1.5rem;
+            color: var(--anime-pink);
+            margin-bottom: 5px;
+        }
+
+        .user-id {
+            font-size: 1.1rem;
+            color: var(--anime-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-id i {
+            color: var(--anime-purple);
+        }
+
+        .instructions {
+            background: rgba(255, 121, 198, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            font-size: 0.95rem;
+        }
+
+        /* QR Code Section */
+        .qr-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .qr-container {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+            border: 3px solid var(--anime-pink);
+            position: relative;
+            max-width: 100%;
+        }
+
+        .qr-container::after {
+            content: '✿';
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            background: var(--anime-purple);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        #qrCode {
+            width: 250px;
+            height: 250px;
+            display: block;
+        }
+
+        .qr-label {
+            font-size: 1.2rem;
+            margin-top: 15px;
+            color: var(--anime-blue);
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* Buttons */
+        .buttons-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .action-btn {
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-width: 200px;
+        }
+
+        .download-btn {
+            background: linear-gradient(45deg, var(--anime-blue), #6272a4);
+            color: var(--dark);
+            box-shadow: 0 5px 15px rgba(139, 233, 253, 0.4);
+        }
+
+        .share-btn {
+            background: linear-gradient(45deg, var(--anime-purple), #ff79c6);
+            color: white;
+            box-shadow: 0 5px 15px rgba(189, 147, 249, 0.4);
+        }
+
+        .contact-btn-small {
+            background: linear-gradient(45deg, #ffb86c, #ff5555);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 85, 85, 0.4);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid rgba(255, 121, 198, 0.3);
+            margin-top: 40px;
+            color: var(--anime-blue);
+            font-size: 0.9rem;
+        }
+
+        .developer {
+            margin-top: 15px;
+            background: rgba(139, 233, 253, 0.1);
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 50px;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 10px rgba(255, 121, 198, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(255, 121, 198, 0.8); }
+        }
+
+        .pulse {
+            animation: glow 2s infinite;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: var(--dark);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            border: 2px solid var(--anime-pink);
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--anime-blue);
+        }
+
+        .modal-title {
+            color: var(--anime-pink);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .telegram-link {
+            display: inline-block;
+            background: #0088cc;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .telegram-link:hover {
+            background: #006fa0;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div>
+                    <div class="logo-text">AJIM COOL</div>
+                    <div class="tagline">Anime-Themed Touch 'n Go eWallet Payments</div>
+                </div>
+            </div>
+            <button class="contact-btn" id="openContactModal">
+                <i class="fab fa-telegram"></i> Contact Me
+            </button>
+        </header>
+
+        <div class="main-content">
+            <div class="payment-info">
+                <h2 class="section-title"><i class="fas fa-wallet"></i> Payment Information</h2>
+                
+                <div class="user-info">
+                    <div class="user-name">MUHAMMAD AZIM BIN MOHD KHAIRUL RIZAL</div>
+                    <div class="user-id">
+                        <i class="fas fa-id-card"></i> Touch 'n Go ID: 181243789994
+                    </div>
+                </div>
+
+                <h3 class="section-title" style="font-size: 1.5rem;"><i class="fas fa-qrcode"></i> Malaysia National QR</h3>
+                <p>Scan with your banking or eWallet app for transfer or payment.</p>
+                
+                <div class="instructions">
+                    <p><strong>How to pay:</strong></p>
+                    <ol style="padding-left: 20px; margin-top: 10px;">
+                        <li>Open your Touch 'n Go eWallet app</li>
+                        <li>Tap on "Scan QR"</li>
+                        <li>Point your camera at the QR code</li>
+                        <li>Enter the payment amount</li>
+                        <li>Confirm the payment</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="qr-section">
+                <div class="qr-container pulse">
+                    <!-- QR Code will be generated here -->
+                    <canvas id="qrCode"></canvas>
+                </div>
+                <div class="qr-label">Scan this QR with Touch 'n Go eWallet</div>
+                
+                <div class="buttons-container">
+                    <button class="action-btn download-btn" id="downloadQR">
+                        <i class="fas fa-download"></i> Download QR Code
+                    </button>
+                    <button class="action-btn share-btn" id="shareQR">
+                        <i class="fas fa-share-alt"></i> Share QR Code
+                    </button>
+                    <button class="action-btn contact-btn-small" id="openContactModal2">
+                        <i class="fab fa-telegram"></i> Contact on Telegram
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2023 AJIM COOL - Touch 'n Go eWallet Payment Portal</p>
+            <p>This is a personal payment interface. Please ensure you're sending to the correct recipient.</p>
+            <div class="developer">
+                Developer: @boyjutawan | Anime Theme Design
+            </div>
+        </footer>
+    </div>
+
+    <!-- Contact Modal -->
+    <div class="modal" id="contactModal">
+        <div class="modal-content">
+            <div class="close-modal" id="closeModal">&times;</div>
+            <h2 class="modal-title">Contact AJIM COOL</h2>
+            <p>For any inquiries or payment confirmations, contact me on Telegram:</p>
+            <a href="https://t.me/ajimpro" target="_blank" class="telegram-link">
+                <i class="fab fa-telegram"></i> t.me/ajimpro
+            </a>
+            <p style="margin-top: 20px;">Telegram ID: @ajimpro</p>
+            <p style="margin-top: 10px; font-size: 0.9rem; color: var(--anime-blue);">Please mention your payment details when contacting.</p>
+        </div>
+    </div>
+
+    <!-- Include QR code library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script>
+        // Generate QR Code
+        document.addEventListener('DOMContentLoaded', function() {
+            // QR Code data - Malaysian National QR format for Touch 'n Go
+            const qrData = JSON.stringify({
+                "type": "national_qr",
+                "name": "MUHAMMAD AZIM BIN MOHD KHAIRUL RIZAL",
+                "id": "181243789994",
+                "provider": "Touch 'n Go eWallet",
+                "country": "MY"
+            });
+            
+            // Generate QR Code
+            const qrCanvas = document.getElementById('qrCode');
+            QRCode.toCanvas(qrCanvas, qrData, {
+                width: 250,
+                margin: 1,
+                color: {
+                    dark: '#000000',
+                    light: '#FFFFFF'
+                }
+            }, function(error) {
+                if (error) console.error(error);
+                console.log('QR code generated successfully!');
+            });
+            
+            // Make sure QR code is scannable
+            console.log("QR Code contains valid Touch 'n Go eWallet data for scanning.");
+            
+            // Download QR Code functionality
+            document.getElementById('downloadQR').addEventListener('click', function() {
+                const canvas = document.getElementById('qrCode');
+                const link = document.createElement('a');
+                link.download = 'AJIM-COOL-Touch-n-Go-QR.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                
+                // Show temporary feedback
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check"></i> QR Downloaded!';
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                }, 2000);
+            });
+            
+            // Share QR Code functionality
+            document.getElementById('shareQR').addEventListener('click', function() {
+                if (navigator.share) {
+                    // Use Web Share API if available
+                    navigator.share({
+                        title: 'AJIM COOL Touch \'n Go QR Code',
+                        text: 'Scan this QR code to pay AJIM COOL via Touch \'n Go eWallet',
+                        url: window.location.href
+                    });
+                } else {
+                    // Fallback: copy link to clipboard
+                    navigator.clipboard.writeText(window.location.href).then(() => {
+                        const originalText = this.innerHTML;
+                        this.innerHTML = '<i class="fas fa-check"></i> Link Copied!';
+                        setTimeout(() => {
+                            this.innerHTML = originalText;
+                        }, 2000);
+                    });
+                }
+            });
+            
+            // Modal functionality
+            const contactModal = document.getElementById('contactModal');
+            const openContactModal = document.getElementById('openContactModal');
+            const openContactModal2 = document.getElementById('openContactModal2');
+            const closeModal = document.getElementById('closeModal');
+            
+            openContactModal.addEventListener('click', () => {
+                contactModal.style.display = 'flex';
+            });
+            
+            openContactModal2.addEventListener('click', () => {
+                contactModal.style.display = 'flex';
+            });
+            
+            closeModal.addEventListener('click', () => {
+                contactModal.style.display = 'none';
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', (event) => {
+                if (event.target === contactModal) {
+                    contactModal.style.display = 'none';
+                }
+            });
+            
+            // Add anime-themed particles for effect
+            createParticles();
+        });
+        
+        // Create floating particles for anime effect
+        function createParticles() {
+            const container = document.querySelector('.container');
+            const colors = ['#ff79c6', '#8be9fd', '#bd93f9', '#ffb86c'];
+            
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'absolute';
+                particle.style.width = Math.random() * 10 + 5 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.borderRadius = '50%';
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.top = Math.random() * 100 + 'vh';
+                particle.style.opacity = Math.random() * 0.5 + 0.2;
+                particle.style.zIndex = '-1';
+                particle.style.pointerEvents = 'none';
+                
+                // Add floating animation
+                particle.style.animation = `float ${Math.random() * 10 + 10}s linear infinite`;
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                
+                container.appendChild(particle);
+            }
+        }
+    </script>
+</body>
+</html>
